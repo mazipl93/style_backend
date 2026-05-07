@@ -54,7 +54,12 @@ export default buildConfig({
         rejectUnauthorized: false,
       },
     },
+    push: true,
   }),
+
+  onInit: async () => {
+    console.log('Payload initialized')
+  },
 
   cors: [
     process.env.PAYLOAD_PUBLIC_SERVER_URL || 'http://localhost:3000',
