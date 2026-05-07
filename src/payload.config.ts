@@ -2,7 +2,6 @@ import { buildConfig } from 'payload'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 
-// Kolekcje
 import { Users } from './collections/Users'
 import { Posts } from './collections/Posts'
 import { Projects } from './collections/Projects'
@@ -13,7 +12,6 @@ import { Subscribers } from './collections/Subscribers'
 import { ContactMessages } from './collections/ContactMessages'
 import { Media } from './collections/Media'
 
-// Globals
 import { SiteSettings } from './globals/SiteSettings'
 import { HomePage } from './globals/HomePage'
 import { ContactInfo } from './globals/ContactInfo'
@@ -52,6 +50,9 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
+      ssl: {
+        rejectUnauthorized: false,
+      },
     },
   }),
 
