@@ -1,5 +1,5 @@
 import { buildConfig } from 'payload'
-import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 
 // Kolekcje
@@ -19,7 +19,7 @@ import { HomePage } from './globals/HomePage'
 import { ContactInfo } from './globals/ContactInfo'
 
 export default buildConfig({
-  secret: process.env.PAYLOAD_SECRET || 'moj-super-tajny-klucz-2026',
+  secret: process.env.PAYLOAD_SECRET || 'style-secret-2026',
   serverURL: process.env.PAYLOAD_PUBLIC_SERVER_URL || 'http://localhost:3000',
 
   admin: {
@@ -49,19 +49,19 @@ export default buildConfig({
 
   editor: lexicalEditor(),
 
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URL || 'file:./payload-cms.db',
+  db: postgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URL || '',
     },
   }),
 
   cors: [
     process.env.PAYLOAD_PUBLIC_SERVER_URL || 'http://localhost:3000',
-    'http://localhost:4321',
+    'https://style-five-roan.vercel.app',
   ],
 
   csrf: [
     process.env.PAYLOAD_PUBLIC_SERVER_URL || 'http://localhost:3000',
-    'http://localhost:4321',
+    'https://style-five-roan.vercel.app',
   ],
 })
